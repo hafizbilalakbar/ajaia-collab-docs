@@ -49,3 +49,7 @@ cache/
 playwright-report/
 test-results/
 
+
+# local Google Drive upload staging (not part of source)
+submission-package/
+

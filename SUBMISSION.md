@@ -87,7 +87,7 @@ AI (OpenCode) was used to accelerate scaffolding, schema/UI drafting, and docume
 - Workspace/team folders and granular link sharing
 
 ## 13. Walkthrough Video URL
-`[PLACEHOLDER - see walkthrough-video.txt]`
+`https://ajaia-collab-docs-psi.vercel.app/walkthrough-video.mp4` (3:30 narrated walkthrough; also see `walkthrough-video.txt`)
 
 ## 14. Deliverables Included
 - `screenshots/` folder (dashboard.png, editor.png, sharing.png)
