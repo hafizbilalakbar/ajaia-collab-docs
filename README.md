@@ -1,4 +1,4 @@
-﻿# Ajaia Docs
+# Ajaia Docs
 
 **Create, organize, and collaborate on documents.**
 
@@ -26,10 +26,10 @@ Ajaia Docs is a lightweight collaborative document editor built for the Ajaia Fu
 
 ## Screenshots
 
-Add screenshots after running/deploying:
-- `docs/screenshots/dashboard.png` â€” Dashboard
-- `docs/screenshots/editor.png` â€” Editor
-- `docs/screenshots/share.png` â€” Share dialog
+Screenshots of the live app are in the `screenshots/` folder:
+- `screenshots/dashboard.png` - Dashboard
+- `screenshots/editor.png` - Editor
+- `screenshots/sharing.png` - Share dialog / permissions
 
 ## Prerequisites
 

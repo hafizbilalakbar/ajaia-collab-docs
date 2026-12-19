@@ -4,10 +4,10 @@
 Ajaia Docs is a lightweight collaborative document editor that lets users create, edit, organize, import, and share documents with role-based access. It is built as a real full-stack Next.js + Supabase application with persistent storage, authentication, autosave, and server-enforced permissions.
 
 ## 2. Live Application URL
-`[PLACEHOLDER - add Vercel production URL after deployment]`
+`https://ajaia-collab-docs-psi.vercel.app/login`
 
 ## 3. Source Code Repository
-`[PLACEHOLDER - add GitHub repository URL after push]`
+`https://github.com/hafizbilalakbar/ajaia-collab-docs.git`
 
 ## 4. Core Features
 - Email/password authentication (sign up, sign in, sign out, protected routes)
@@ -90,7 +90,7 @@ AI (OpenCode) was used to accelerate scaffolding, schema/UI drafting, and docume
 `[PLACEHOLDER - see walkthrough-video.txt]`
 
 ## 14. Deliverables Included
-- screenshots/ folder (add 2-3 screenshots before final submission)
+- `screenshots/` folder (dashboard.png, editor.png, sharing.png)
 - Source code (Next.js app)
 - `README.md`
 - `ARCHITECTURE.md`

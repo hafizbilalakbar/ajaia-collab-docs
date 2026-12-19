@@ -1,6 +1,7 @@
-﻿Add 2-3 screenshots here before submission:
-- dashboard.png (dashboard view)
-- editor.png (document editor with formatting)
-- sharing.png (share dialog / permissions)
+﻿# Screenshots
 
-These should be captured from the running app (local or deployed).
+Captured from the live app: https://ajaia-collab-docs-psi.vercel.app
+
+- `dashboard.png` — Dashboard (document list, sidebar, new document / upload)
+- `editor.png` — Document editor (Tiptap toolbar, title, autosave status)
+- `sharing.png` — Share dialog (invite by email, viewer/editor permissions, people with access)
