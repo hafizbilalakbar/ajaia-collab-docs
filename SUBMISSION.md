@@ -1,103 +1,245 @@
-﻿# Ajaia â€” Full Stack Product Engineer Assignment
+﻿
+# Ajaia — Full Stack Product Engineer Assignment
+
+**Candidate:** Bilal Akbar  
+**Email:** hafizbilalakbar.dev@gmail.com  
+**Role:** Full Stack Product Engineer
+
+---
 
 ## 1. Project Overview
-Ajaia Docs is a lightweight collaborative document editor that lets users create, edit, organize, import, and share documents with role-based access. It is built as a real full-stack Next.js + Supabase application with persistent storage, authentication, autosave, and server-enforced permissions.
 
-## 2. Live Application URL
-`https://ajaia-collab-docs-psi.vercel.app/login`
+Ajaia Docs is a lightweight collaborative document editor that allows users to create, edit, organize, import, and share documents with role-based access.
+The application is built as a full-stack Next.js + Supabase application with persistent storage, authentication, autosave, and server-enforced permissions.
 
-## 3. Source Code Repository
-`https://github.com/hafizbilalakbar/ajaia-collab-docs.git`
+## 2. Google Drive Submission Folder
 
-## 4. Core Features
-- Email/password authentication (sign up, sign in, sign out, protected routes)
-- Document dashboard (My Documents, Shared With Me, Recent, Starred, Trash)
-- Create, open, rename, star, trash/restore/delete documents
-- Rich-text editor (Tiptap): bold, italic, underline, H1-H3, lists, alignment, links, undo/redo, clear formatting
-- Autosave with status indicator and last-saved time
-- Import `.txt`, `.md`, `.docx` into editable documents (5 MB limit)
-- Sharing by registered user email with Editor/Viewer permissions
-- Owner can revoke access; shared users see documents in Shared With Me
-- Server-side authorization + Supabase RLS policies
+**Complete Assignment & Deliverables:**
 
-## 5. Technology Stack
-- **Frontend**: Next.js (App Router), React, TypeScript, Tailwind CSS v4, Tiptap, Lucide, Sonner
-- **Backend**: Next.js Server Actions / Route Handlers
-- **Database/Auth/Storage**: Supabase PostgreSQL, Supabase Auth, Supabase Storage (bucket/policies)
-- **Validation**: Zod
-- **Testing**: Vitest, Testing Library, Playwright (smoke)
-- **Deployment**: Vercel + Supabase (target)
+[Open Google Drive Submission Folder](https://drive.google.com/drive/folders/1ACG5Lpu7DKm2VoOTX1DM49cY32zUZQR5?usp=drive_link)
 
-## 6. Test Accounts and Credentials
-Create these accounts in the deployed/local app (passwords cannot be seeded via SQL):
-- **Owner**: `owner@ajaia.test` / `Password123!` (example)
-- **Editor/Viewer collaborator**: `editor@ajaia.test` / `Password123!` (example)
+The Google Drive folder contains the project source code, documentation, architecture notes, AI workflow report, screenshots, and submission materials.
 
-> Replace with actual test credentials used in the deployed demo environment if different.
+## 3. Live Application URL
 
-## 7. Local Setup Instructions
-1. `npm install`
-2. Copy `.env.example` to `.env.local` and set Supabase values
-3. Run `supabase/migrations/0001_init.sql` in Supabase SQL Editor
-4. Configure Supabase Auth email provider + redirect URL (`http://localhost:3000/auth/callback`)
-5. `npm run dev` and open `http://localhost:3000`
+**Live Application:**
 
-Detailed steps: see `README.md`.
+https://ajaia-collab-docs-psi.vercel.app/login
 
-## 8. Automated Testing
-**Executed locally:**
-- `npx tsc --noEmit` âœ… passed
-- `npm run build` âœ… passed
-- `npm run test` (Vitest) âœ… passed (12 tests)
+## 4. Source Code Repository
 
-**Test coverage (unit):**
-- Validation schemas (auth/share/rename)
-- Upload filename/size rules
-- TXT/MD import conversion to Tiptap JSON
-- Utility helpers (title formatting, initials, relative time)
+**GitHub Repository:**
 
-**E2E (Playwright):**
-- Smoke tests included for login/signup render and auth redirect (`tests/e2e/auth.spec.ts`).
-- Full authenticated sharing/permission E2E requires a configured Supabase environment and test users.
+https://github.com/hafizbilalakbar/ajaia-collab-docs.git
 
-## 9. Architecture and Engineering Decisions
-- **App Router + Server Actions** for simple, type-safe mutations and server-side enforcement.
-- **Supabase RLS + server checks** for defense-in-depth authorization (not UI-only).
-- **Tiptap JSON in Postgres** for structured rich-text persistence.
-- **Debounced autosave** to balance reliability and DB write volume.
-- **DOCX text-first import** for dependable editable output within scope.
-- **Soft-delete (trash)** for safer document deletion.
+## 5. Core Features
 
-See `ARCHITECTURE.md`.
+- Email/password authentication (sign up, sign in, sign out, protected routes).
+- Document dashboard (My Documents, Shared With Me, Recent, Starred, Trash).
+- Create, open, rename, star, trash, restore, and delete documents.
+- Rich-text editor powered by Tiptap.
+- Bold, italic, underline, headings (H1–H3), lists, alignment, links, undo/redo, and clear formatting.
+- Autosave with status indicator and last-saved time.
+- Import `.txt`, `.md`, and `.docx` files into editable documents (5 MB limit).
+- Share documents with registered users by email.
+- Editor and Viewer permissions.
+- Document owners can revoke access.
+- Shared documents appear in the Shared With Me section.
+- Server-side authorization and Supabase Row Level Security (RLS) policies.
 
-## 10. AI Workflow
-AI (OpenCode) was used to accelerate scaffolding, schema/UI drafting, and documentation. I validated by running typecheck/build/unit tests, fixing build/runtime issues (Suspense for login search params, config mismatch, editor save flush bug), and keeping permissions enforced server-side + RLS. Full details in `AI_WORKFLOW.md`.
+## 6. Technology Stack
 
-## 11. Known Limitations
-- No real-time multi-cursor collaboration (last-save-wins for concurrent edits)
-- DOCX import is text-structure focused (complex formatting may simplify)
-- No live deployment URL/credentials in this environment
-- Full authenticated E2E flows depend on a configured Supabase test project
+- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS v4, Tiptap, Lucide, Sonner.
+- **Backend:** Next.js Server Actions and Route Handlers.
+- **Database:** Supabase PostgreSQL.
+- **Authentication:** Supabase Auth.
+- **Storage:** Supabase Storage.
+- **Validation:** Zod.
+- **Testing:** Vitest, Testing Library, Playwright.
+- **Deployment:** Vercel + Supabase.
 
-## 12. What I Would Build Next
-- Real-time presence/collaboration (Supabase Realtime/Yjs)
-- Version history and restore points
-- Comments and suggestions mode
-- Full-fidelity DOCX import/export
-- Workspace/team folders and granular link sharing
+## 7. Test Accounts and Credentials
 
-## 13. Walkthrough Video URL
-`https://ajaia-collab-docs-psi.vercel.app/walkthrough-video.mp4` (3:30 narrated walkthrough; also see `walkthrough-video.txt`)
+The application supports email/password authentication.
 
-## 14. Deliverables Included
-- `screenshots/` folder (dashboard.png, editor.png, sharing.png)
-- Source code (Next.js app)
-- `README.md`
-- `ARCHITECTURE.md`
-- `AI_WORKFLOW.md`
-- `SUBMISSION.md`
-- `.env.example`
-- `walkthrough-video.txt`
-- `supabase/migrations/0001_init.sql`
-- Automated tests (`tests/unit`, `tests/e2e`) and test config (`vitest.config.ts`, `playwright.config.ts`)
+Example test accounts:
 
+- **Owner:** `owner@ajaia.test`
+- **Editor/Viewer:** `editor@ajaia.test`
+- **Example Password:** `Password123!`
+
+**Note:** These are example credentials. Actual working test accounts must be configured in the deployed Supabase environment before reviewer access.
+
+## 8. Local Setup Instructions
+
+### Prerequisites
+
+- Node.js
+- npm
+- Supabase project
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/hafizbilalakbar/ajaia-collab-docs.git
+   ```
+
+2. Navigate into the project:
+
+   ```bash
+   cd ajaia-collab-docs
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Copy `.env.example` to `.env.local` and configure the required Supabase environment variables.
+
+5. Run the database migration:
+
+   Execute `supabase/migrations/0001_init.sql` in the Supabase SQL Editor.
+
+6. Configure the Supabase Auth email provider and redirect URL:
+
+   ```text
+   http://localhost:3000/auth/callback
+   ```
+
+7. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+8. Open the application:
+
+   ```text
+   http://localhost:3000
+   ```
+
+For additional configuration details, see `README.md`.
+
+## 9. Automated Testing
+
+### Executed Locally
+
+| Command | Result |
+|---|---|
+| `npx tsc --noEmit` | Passed |
+| `npm run build` | Passed |
+| `npm run test` | Passed (12 tests) |
+
+### Unit Test Coverage
+
+- Authentication, sharing, and rename validation schemas.
+- Upload filename and file-size validation.
+- TXT/MD import conversion to Tiptap JSON.
+- Title formatting utilities.
+- User initials generation.
+- Relative time formatting.
+
+### End-to-End Testing
+
+Playwright smoke tests are included for:
+
+- Login and signup page rendering.
+- Authentication redirect behavior.
+
+Full authenticated sharing and permission E2E testing requires a configured Supabase environment and test users.
+
+## 10. Architecture and Engineering Decisions
+
+- **Next.js App Router + Server Actions:** Used for structured application routing and server-side mutations.
+- **Supabase RLS + Server Checks:** Used for defense-in-depth authorization rather than relying only on frontend restrictions.
+- **Tiptap JSON in PostgreSQL:** Preserves structured rich-text document content.
+- **Debounced Autosave:** Reduces unnecessary database writes while maintaining document persistence.
+- **DOCX Text-First Import:** Provides editable document content within the assignment scope.
+- **Soft Delete:** Allows safer document deletion through the Trash workflow.
+
+See `ARCHITECTURE.md` for additional details.
+
+## 11. AI-Native Workflow
+
+OpenCode was used to accelerate development, including:
+
+- Project scaffolding and component implementation.
+- Database schema and UI development assistance.
+- Documentation and test drafting.
+- Debugging and implementation improvements.
+
+AI-generated output was reviewed and modified where necessary.
+
+Validation included:
+
+- TypeScript checks.
+- Production build verification.
+- Unit testing.
+- Fixing implementation issues involving Suspense, configuration, and editor save behavior.
+- Reviewing server-side permission enforcement and Supabase RLS policies.
+
+See `AI_WORKFLOW.md` for the complete AI workflow explanation.
+
+## 12. Known Limitations
+
+- Real-time multi-cursor collaboration is not implemented.
+- Concurrent edits currently follow a last-save-wins approach.
+- Complex DOCX formatting may be simplified during import.
+- Full authenticated E2E testing depends on a configured Supabase test project.
+
+## 13. Future Improvements
+
+With an additional 2–4 hours, I would prioritize:
+
+- Real-time collaboration and presence using Supabase Realtime or Yjs.
+- Document version history and restore points.
+- Comments and suggestion mode.
+- Full-fidelity DOCX import/export.
+- Workspace folders and more granular sharing permissions.
+
+## 14. Walkthrough Video
+
+**Walkthrough Video URL:**
+
+https://ajaia-collab-docs-psi.vercel.app/walkthrough-video.mp4
+
+The walkthrough is intended to demonstrate the main user flow, working features, implementation decisions, prioritization, and AI-assisted development workflow.
+
+## 15. Deliverables Included
+
+The Google Drive submission folder includes:
+
+- Complete Next.js application source code.
+- `README.md` — Setup and run instructions.
+- `ARCHITECTURE.md` — Architecture and engineering decisions.
+- `AI_WORKFLOW.md` — AI tools and development workflow.
+- `SUBMISSION.md` — Assignment submission overview.
+- `.env.example` — Environment variable template.
+- `walkthrough-video.txt` — Walkthrough video reference.
+- `supabase/migrations/0001_init.sql` — Database migration.
+- `tests/unit/` — Unit tests.
+- `tests/e2e/` — Playwright smoke tests.
+- `vitest.config.ts` — Vitest configuration.
+- `playwright.config.ts` — Playwright configuration.
+- `Screenshots/` — Application screenshots.
+
+---
+
+## Final Submission Links
+
+| Resource | Link |
+|---|---|
+| Google Drive Folder | [Open Submission Folder](https://drive.google.com/drive/folders/1ACG5Lpu7DKm2VoOTX1DM49cY32zUZQR5?usp=drive_link) |
+| Live Application | [Open Ajaia Docs](https://ajaia-collab-docs-psi.vercel.app/login) |
+| GitHub Repository | [View Source Code](https://github.com/hafizbilalakbar/ajaia-collab-docs.git) |
+| Walkthrough Video | [View Walkthrough](https://ajaia-collab-docs-psi.vercel.app/walkthrough-video.mp4) |
+
+---
+
+**Submitted by:** Bilal Akbar  
+**Position:** Full Stack Product Engineer  
+**Email:** hafizbilalakbar.dev@gmail.com
